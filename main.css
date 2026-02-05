@@ -1,0 +1,274 @@
+/* ===========================
+   Reset and Base Styles
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primary: #2d3748;
+    --color-secondary: #4a5568;
+    --color-accent: #3182ce;
+    --color-accent-hover: #2c5282;
+    --color-operator: #ed8936;
+    --color-operator-hover: #dd6b20;
+    --color-equals: #38a169;
+    --color-equals-hover: #2f855a;
+    --color-function: #e53e3e;
+    --color-function-hover: #c53030;
+    --color-bg: #f7fafc;
+    --color-text: #1a202c;
+    --color-text-light: #718096;
+    --color-display-bg: #edf2f7;
+    --color-button: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--color-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+/* ===========================
+   Header Block
+   =========================== */
+.header {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.header__title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* ===========================
+   Main Block
+   =========================== */
+.main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+/* ===========================
+   Calculator Block
+   =========================== */
+.calculator {
+    background-color: var(--color-primary);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    padding: 2rem;
+    max-width: 400px;
+    width: 100%;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Calculator Display Element */
+.calculator__display {
+    background-color: var(--color-display-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 0.5rem;
+    word-wrap: break-word;
+    word-break: break-all;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.calculator__display-previous {
+    color: var(--color-text-light);
+    font-size: 1.25rem;
+    min-height: 1.5rem;
+    font-weight: 400;
+}
+
+.calculator__display-current {
+    color: var(--color-text);
+    font-size: 2.5rem;
+    font-weight: 700;
+    min-height: 3rem;
+}
+
+/* Calculator Buttons Element */
+.calculator__buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 0.75rem;
+}
+
+/* Calculator Button Element and Modifiers */
+.calculator__button {
+    background-color: var(--color-button);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    color: var(--color-text);
+    min-height: 60px;
+}
+
+.calculator__button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.calculator__button:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Button Modifiers */
+.calculator__button--operator {
+    background-color: var(--color-operator);
+    color: white;
+}
+
+.calculator__button--operator:hover {
+    background-color: var(--color-operator-hover);
+}
+
+.calculator__button--equals {
+    background-color: var(--color-equals);
+    color: white;
+    grid-row: span 2;
+}
+
+.calculator__button--equals:hover {
+    background-color: var(--color-equals-hover);
+}
+
+.calculator__button--function {
+    background-color: var(--color-function);
+    color: white;
+    font-size: 1.25rem;
+}
+
+.calculator__button--function:hover {
+    background-color: var(--color-function-hover);
+}
+
+.calculator__button--zero {
+    grid-column: span 2;
+}
+
+.calculator__button--number {
+    background-color: var(--color-button);
+}
+
+.calculator__button--number:hover {
+    background-color: #e2e8f0;
+}
+
+/* ===========================
+   Footer Block
+   =========================== */
+.footer {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    text-align: center;
+}
+
+.footer__text {
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+@media (max-width: 480px) {
+    .header__title {
+        font-size: 1.5rem;
+    }
+    
+    .calculator {
+        padding: 1.5rem;
+        border-radius: 15px;
+    }
+    
+    .calculator__display-current {
+        font-size: 2rem;
+    }
+    
+    .calculator__display-previous {
+        font-size: 1rem;
+    }
+    
+    .calculator__button {
+        font-size: 1.25rem;
+        padding: 1rem;
+        min-height: 50px;
+    }
+    
+    .calculator__buttons {
+        grid-gap: 0.5rem;
+    }
+    
+    .footer__text {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .calculator__button {
+        font-size: 1.125rem;
+        padding: 0.875rem;
+        min-height: 45px;
+    }
+    
+    .calculator__display-current {
+        font-size: 1.75rem;
+    }
+}
+
+/* ===========================
+   Utility Classes
+   =========================== */
+.error {
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
